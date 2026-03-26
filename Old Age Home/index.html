@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Mallikarjuna Old Age Home | Hyderabad</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --emerald: #064e3b;
+        --gold: #c5a059;
+        --cream: #fdfaf5;
+        --white: #ffffff;
+        --header-height: 80px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--cream);
+        color: #2d3436;
+        overflow-x: hidden;
+        padding-top: var(--header-height);
+      }
+
+      /* --- STICKY HEADER --- */
+      .main-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--header-height);
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        z-index: 2000;
+      }
+
+      .header-logo {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .header-logo img {
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .header-contact {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .phone-link {
+        color: var(--emerald);
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.1rem;
+        transition: 0.3s;
+      }
+      .phone-link:hover {
+        color: var(--gold);
+      }
+
+      /* --- HERO SECTION --- */
+      .hero {
+        height: 85vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)),
+          url("oldagehome.png") center/cover no-repeat,
+          url("https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?q=80&w=2000&auto=format&fit=crop");
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        border-bottom: 10px solid var(--gold);
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero p {
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        font-size: 1rem;
+        font-weight: 300;
+      }
+
+      /* --- AMENITIES --- */
+      .amenities {
+        display: flex;
+        justify-content: space-around;
+        padding: 60px 5%;
+        background: white;
+        flex-wrap: wrap;
+        gap: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .amenity {
+        text-align: center;
+        min-width: 150px;
+        transition: 0.3s;
+      }
+      .amenity:hover {
+        transform: translateY(-5px);
+      }
+      .amenity i {
+        font-size: 2.5rem;
+        color: var(--gold);
+        margin-bottom: 15px;
+      }
+
+      /* --- VIDEO SECTION --- */
+      .video-section {
+        padding: 80px 0;
+        background: #f0ede6;
+      }
+      .video-wrapper {
+        display: flex;
+        overflow-x: auto;
+        gap: 30px;
+        padding: 40px 5%;
+        scrollbar-width: none;
+      }
+      .video-wrapper::-webkit-scrollbar {
+        display: none;
+      }
+
+      .video-item {
+        min-width: 300px;
+        height: 520px;
+        background: #2d3436;
+        border: 2px solid white;
+        border-radius: 40px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+      .video-item video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .video-item::before {
+        content: "Moment Loading...";
+        position: absolute;
+        color: white;
+        opacity: 0.3;
+        top: 45%;
+        left: 25%;
+        font-size: 0.8rem;
+      }
+
+      /* --- BENTO PHOTO GRID --- */
+      .bento-container {
+        padding: 60px 5% 100px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 220px;
+        gap: 20px;
+        max-width: 1400px;
+        margin: auto;
+      }
+
+      .bento-item {
+        background-color: #ddd;
+        border-radius: 35px;
+        overflow: hidden;
+        background-size: cover;
+        background-position: center;
+        border: 5px solid white;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        transition: 0.4s;
+      }
+      .bento-item:hover {
+        transform: scale(1.03);
+        z-index: 2;
+      }
+
+      .large {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .tall {
+        grid-row: span 2;
+      }
+      .wide {
+        grid-column: span 2;
+      }
+
+      /* --- CLEAN FOOTER --- */
+      .footer-card {
+        background: var(--emerald);
+        margin: 0 5% 40px;
+        border-radius: 50px;
+        padding: 80px 8%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+      }
+
+      .footer-info h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        color: var(--gold);
+        margin-bottom: 25px;
+      }
+
+      .address-box {
+        margin-bottom: 30px;
+        line-height: 1.8;
+      }
+      .address-line {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+      }
+      .address-line i {
+        color: var(--gold);
+        margin-top: 6px;
+        font-size: 1.2rem;
+      }
+
+      .btn-dir {
+        padding: 16px 45px;
+        background: var(--gold);
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        display: inline-block;
+        transition: 0.3s;
+      }
+      .btn-dir:hover {
+        background: #b08d4a;
+        transform: translateY(-3px);
+      }
+
+      .qr-wrap {
+        background: white;
+        padding: 30px;
+        border-radius: 40px;
+        text-align: center;
+        color: #333;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      }
+      .qr-wrap img {
+        width: 180px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+
+      .wa-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #25d366;
+        color: white;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        z-index: 3000;
+        transition: 0.3s;
+      }
+
+      @media (max-width: 900px) {
+        .bento-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-card {
+          text-align: center;
+          justify-content: center;
+          border-radius: 0;
+          margin: 0;
+        }
+        .address-line {
+          justify-content: center;
+          text-align: left;
+        }
+        .qr-wrap {
+          margin-top: 40px;
+        }
+        .header-contact {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <a href="#" class="header-logo">
+        <img
+          src="logo.webp"
+          alt="Sri Mallikarjuna Logo"
+          onerror="this.src = 'https://via.placeholder.com/60x60?text=Logo'"
+        />
+      </a>
+      <div class="header-contact">
+        <a href="tel:+910000000000" class="phone-link">
+          <i class="fas fa-phone-alt"></i> +91 00000 00000
+        </a>
+        <a
+          href="#visit"
+          class="btn-dir"
+          style="padding: 10px 25px; font-size: 0.9rem"
+          >Visit Us</a
+        >
+      </div>
+    </header>
+
+    <header class="hero">
+      <div style="padding: 20px">
+        <p>Welcome to</p>
+        <h1>Sri Mallikarjuna Old Age Home</h1>
+        <p
+          style="
+            font-style: italic;
+            opacity: 0.9;
+            text-transform: none;
+            letter-spacing: 1px;
+          "
+        >
+          Dignity, Love, and Care
+        </p>
+      </div>
+    </header>
+
+    <section class="amenities">
+      <div class="amenity">
+        <i class="fas fa-heartbeat"></i>
+        <p>Medical Care</p>
+      </div>
+      <div class="amenity">
+        <i class="fas fa-leaf"></i>
+        <p>Organic Food</p>
+      </div>
+      <div class="amenity">
+        <i class="fas fa-shield-alt"></i>
+        <p>24/7 Security</p>
+      </div>
+      <div class="amenity">
+        <i class="fas fa-pray"></i>
+        <p>Daily Prayers</p>
+      </div>
+    </section>
+
+    <section class="video-section">
+      <h2
+        style="
+          text-align: center;
+          font-family: &quot;Playfair Display&quot;, serif;
+          font-size: 3rem;
+          margin-bottom: 20px;
+        "
+      >
+        Daily Life
+      </h2>
+      <div class="video-wrapper" id="vList"></div>
+    </section>
+
+    <h2
+      style="
+        text-align: center;
+        font-family: &quot;Playfair Display&quot;, serif;
+        font-size: 3rem;
+        margin-top: 80px;
+      "
+    >
+      Our Sanctuary
+    </h2>
+    <div class="bento-container" id="pList"></div>
+
+    <footer class="footer-card" id="visit">
+      <div class="footer-info">
+        <h2>Connect</h2>
+
+        <div class="address-box">
+          <div class="address-line">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>
+              Fruit Market Back Side, Road Number 2,<br />
+              Maruthi Nagar, Kothapet, Chaitanyapuri,<br />
+              Hyderabad, Telangana - 500060
+            </span>
+          </div>
+          <div class="address-line">
+            <i class="fas fa-phone-alt"></i>
+            <span>+91 00000 00000</span>
+          </div>
+        </div>
+
+        <a
+          href="https://maps.app.goo.gl/crERCKsiouspiRgN9"
+          class="btn-dir"
+          target="_blank"
+          >Get Directions</a
+        >
+
+        <div style="margin-top: 35px; font-size: 1.8rem">
+          <a
+            href="#"
+            style="color: white; margin-right: 25px; transition: 0.3s"
+            onmouseover="this.style.color = 'var(--gold)'"
+            onmouseout="this.style.color = 'white'"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a
+            href="#"
+            style="color: white; transition: 0.3s"
+            onmouseover="this.style.color = 'var(--gold)'"
+            onmouseout="this.style.color = 'white'"
+            ><i class="fab fa-facebook"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="qr-wrap">
+        <img
+          src="locationscan.jpeg"
+          alt="QR Code"
+          onerror="
+            this.src = 'https://via.placeholder.com/180x180?text=Scan+Map'
+          "
+        />
+        <p style="font-weight: bold; font-size: 1.1rem; color: #333">
+          Scan for Location
+        </p>
+        <p style="font-size: 0.8rem; color: #666; margin-top: 5px">
+          Open camera to scan
+        </p>
+      </div>
+    </footer>
+
+    <p
+      style="
+        text-align: center;
+        padding-bottom: 40px;
+        opacity: 0.6;
+        font-size: 0.9rem;
+      "
+    >
+      © 2026 Sri Mallikarjuna Old Age Home
+    </p>
+
+    <a href="https://wa.me/910000000000" class="wa-float" target="_blank"
+      ><i class="fab fa-whatsapp"></i
+    ></a>
+
+    <script>
+      // SMART LOADER: Uses placeholders if files aren't found
+      const vList = document.getElementById("vList");
+      for (let i = 1; i <= 20; i++) {
+        vList.innerHTML += `<div class="video-item"><video src="video${i}.mp4" controls loop muted preload="metadata"></video></div>`;
+      }
+
+      const pList = document.getElementById("pList");
+      const styles = [
+        "large",
+        "tall",
+        "",
+        "wide",
+        "",
+        "tall",
+        "large",
+        "",
+        "",
+        "wide",
+      ];
+
+      // Placeholder nature images to keep the site looking grand
+      const naturePlaceholders = [
+        "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600",
+        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600",
+        "https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=600",
+        "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=600",
+      ];
+
+      for (let i = 1; i <= 40; i++) {
+        let styleClass = styles[i % styles.length] || "";
+        let randomNature = naturePlaceholders[i % naturePlaceholders.length];
+        // Looks for your photo, but falls back to Nature image if not found
+        pList.innerHTML += `<div class="bento-item ${styleClass}" style="background-image: url('photo${i}.jpg'), url('${randomNature}');"></div>`;
+      }
+    </script>
+  </body>
+</html>
